@@ -21,6 +21,7 @@ public class ArchitectureTests extends GradleUnitTestCase {
         assertEquals(Architecture.S390X, currentArchitecture("s390x"));
         assertEquals(Architecture.PPC64LE, currentArchitecture("ppc64le"));
         assertEquals(Architecture.RISCV64, currentArchitecture("riscv64"));
+        assertEquals(Architecture.LOONG64, currentArchitecture("loongarch64"));
     }
 
     public void testInvalidCurrentArchitecture() {

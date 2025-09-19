@@ -247,6 +247,9 @@ public class DistributionDownloadPlugin implements Plugin<Project> {
                 case RISCV64:
                     classifier = ":" + distribution.getPlatform() + "-riscv64";
                     break;
+                case LOONG64:
+                    classifier = ":" + distribution.getPlatform() + "-loong64";
+                    break;
                 default:
                     throw new IllegalArgumentException("Unsupported architecture: " + distribution.getArchitecture());
             }

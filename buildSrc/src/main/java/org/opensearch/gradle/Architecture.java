@@ -38,7 +38,8 @@ public enum Architecture {
     ARM64,
     S390X,
     PPC64LE,
-    RISCV64;
+    RISCV64,
+    LOONG64;
 
     public static Architecture current() {
         final String architecture = System.getProperty("os.arch", "");
@@ -54,6 +55,8 @@ public enum Architecture {
                 return PPC64LE;
             case "riscv64":
                 return RISCV64;
+            case "loongarch64":
+                return LOONG64;
             default:
                 throw new IllegalArgumentException("can not determine architecture from [" + architecture + "]");
         }

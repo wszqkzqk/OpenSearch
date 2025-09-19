@@ -222,6 +222,20 @@ distribution_archives {
     }
   }
 
+  linuxLoong64Tar {
+    archiveClassifier = 'linux-loong64'
+    content {
+      archiveFiles(modulesFiles('linux-loong64'), 'tar', 'linux', 'loong64', JavaPackageType.JDK)
+    }
+  }
+
+  noJdkLinuxLoong64Tar {
+    archiveClassifier = 'no-jdk-linux-loong64'
+    content {
+      archiveFiles(modulesFiles('linux-loong64'), 'tar', 'linux', 'loong64', JavaPackageType.NONE)
+    }
+  }
+
   windowsZip {
     archiveClassifier = 'windows-x64'
     content {

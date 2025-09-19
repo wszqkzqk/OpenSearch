@@ -30,6 +30,7 @@ configurations {
   s390xDockerSource
   ppc64leDockerSource
   riscv64DockerSource
+  loong64DockerSource
   dockerSource
 }
 
@@ -39,6 +40,7 @@ dependencies {
   s390xDockerSource project(path: ":distribution:archives:linux-s390x-tar", configuration:"default")
   ppc64leDockerSource project(path: ":distribution:archives:linux-ppc64le-tar", configuration:"default")
   riscv64DockerSource project(path: ":distribution:archives:linux-riscv64-tar", configuration:"default")
+  loong64DockerSource project(path: ":distribution:archives:linux-loong64-tar", configuration:"default")
   dockerSource project(path: ":distribution:archives:linux-tar", configuration:"default")
 }
 
@@ -55,6 +57,8 @@ ext.expansions = { Architecture architecture, DockerBase base, boolean local ->
       classifier = "linux-ppc64le"
     } else if (architecture == Architecture.RISCV64) {
       classifier = "linux-riscv64"
+    } else if (architecture == Architecture.LOONG64) {
+      classifier = "linux-loong64"
     } else {
       throw new IllegalArgumentException("Unsupported architecture [" + architecture + "]")
     }
@@ -101,6 +105,7 @@ private static String buildPath(Architecture architecture, DockerBase base) {
     (architecture == Architecture.S390X ? 's390x-' : '') +
     (architecture == Architecture.PPC64LE ? 'ppc64le-' : '') +
     (architecture == Architecture.RISCV64 ? 'riscv64-' : '') +
+    (architecture == Architecture.LOONG64 ? 'loong64-' : '') +
     'docker'
 }
 
@@ -110,6 +115,7 @@ private static String taskName(String prefix, Architecture architecture, DockerB
     (architecture == Architecture.S390X ? 'S390x' : '') +
     (architecture == Architecture.PPC64LE ? 'Ppc64le' : '') +
     (architecture == Architecture.RISCV64 ? 'Riscv64' : '') +
+    (architecture == Architecture.LOONG64 ? 'Loong64' : '') +
     suffix
 }
 
@@ -152,6 +158,8 @@ void addCopyDockerContextTask(Architecture architecture, DockerBase base) {
       from configurations.ppc64leDockerSource
     } else if (architecture == Architecture.RISCV64) {
       from configurations.riscv64DockerSource
+    } else if (architecture == Architecture.LOONG64) {
+      from configurations.loong64DockerSource
     } else {
       from configurations.dockerSource
     }

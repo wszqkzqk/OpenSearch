@@ -167,6 +167,7 @@ public class InternalDistributionBwcSetupPlugin implements Plugin<Project> {
                     "linux-ppc64le-tar",
                     "linux-s390x-tar",
                     "linux-riscv64-tar",
+                    "linux-loong64-tar",
                     "windows-zip"
                 )
             );
